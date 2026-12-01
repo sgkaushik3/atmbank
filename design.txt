@@ -1,0 +1,14 @@
+Design Details:
+---------------
+
+For this project, I had the auth file just hold a shared key between the atm/bank. The bank generates a key when it is created, and decrypts any messages it receives using that key. If it doesn't decrypt properly, the bank knows that the atm isn't encrypting messages using the right auth file, so won't do any actions.
+
+The card files just hold a random string decided by the bank on account creation. The bank stores these strings, and the atm will send the string in the card file it is passed alongside any message it sends to the bank so that the bank can verify that the card file is valid.
+
+The communication between the atm and bank works this way:
+
+1. After parsing the arguments passed to it, atm knows what operation the user is trying to do and does some initial checks that don't require communicating with the bank to make sure everything is correct (has all required arguments, card/auth files exist, user isn't trying to deposit negative amounts, etc.)
+
+2. The atm will send a message over the tcp connection containing the account name, amount of money (for n/d/w modes), and card file value (for d/w/g). It will encrypt this using the key in the auth file. If the bank detects something invalid (invalid authentication/card, trying to withdraw to much money, account already exists, etc.) it will just message back "e" to the atm, indicating an error. If there are no errors, it will tell the atm it succeeded (and message back the balance in -g calls).
+
+3. Once the atm and bank know that the operation has succeeded, the bank will update any values it needs to and both will print the necessary output.
