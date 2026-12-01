@@ -59,10 +59,6 @@ def main():
     except:
         sys.exit(63)
 
-
-    # Send/receive some data
-    # TODO: do something more interesting than send 'Hello world!'!
-    # Note that Python's send and recv methods expect bytes! check out encode + decode methods
     value = None
     if args.n is not None:
         # -n action
